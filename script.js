@@ -160,7 +160,8 @@ const updateBg = () => {
   let file = "night.avif";
   if (h >= 5 && h < 8) file = "dawn.avif";
   else if (h >= 8 && h < 12) file = "morning.avif";
-  else if (h >= 12 && h < 17) file = "noon.avif";
+  else if (h >= 12 && h < 15) file = "noon.avif";
+    else if (h >= 15 && h < 17) file = "afternoon.avif";
   else if (h >= 17 && h < 20) file = "evening.avif";
   if (mainEl) mainEl.style.backgroundImage = `url(backgrounds/${file})`;
 };
