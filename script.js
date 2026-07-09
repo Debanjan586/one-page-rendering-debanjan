@@ -232,3 +232,14 @@ document.querySelector("#nameSubmit")?.addEventListener("click", submitName);
 document.querySelector("#nameInput")?.addEventListener("keydown", (e) => {
   if (e.key === "Enter") submitName();
 });
+
+document.querySelector("#renameBtn")?.addEventListener("click", () => {
+  const modal = document.querySelector("#name-modal");
+  const input = document.querySelector("#nameInput");
+  if (!modal) return;
+  if (input) input.value = localStorage.getItem("cc_user_name") || "";
+  modal.style.display = "";
+  modal.style.opacity = "";
+  modal.classList.add("visible");
+  setTimeout(() => input?.focus(), 400);
+});
