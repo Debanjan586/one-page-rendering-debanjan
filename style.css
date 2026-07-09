@@ -5,29 +5,28 @@
 }
 
 :root {
-  --glass:        rgba(255, 255, 255, 0.08);
-  --glass-hover:  rgba(255, 255, 255, 0.15);
-  --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-panel:  rgba(10, 12, 20, 0.78);
-  --text:         #f2f3f5;
-  --text-dim:     rgba(242, 243, 245, 0.72);
-  --text-faint:   rgba(242, 243, 245, 0.38);
-  --accent:       #ffffff;
+  --glass:        rgba(255,255,255,0.07);
+  --glass-hover:  rgba(255,255,255,0.12);
+  --glass-border: rgba(255,255,255,0.14);
+  --glass-panel:  rgba(12,14,22,0.72);
+  --text:         #f0f1f3;
+  --text-dim:     rgba(240, 241, 243, 0.834);
+  --text-faint:   rgba(240, 241, 243, 0.405);
+  --accent:       rgba(255,255,255,0.9);
   --badge-bg:     #d95c5c;
-  --nav-bg:       rgba(6, 8, 14, 0.55);
+  --nav-bg:       rgba(6,8,14,0.5);
 }
 
 .light-theme {
-  --glass:        rgba(255, 255, 255, 0.22);
-  --glass-hover:  rgba(255, 255, 255, 0.38);
-  --glass-border: rgba(255, 255, 255, 0.45);
-  --glass-panel:  rgba(20, 22, 32, 0.72);
-  --text:         #ffffff;
-  --text-dim:     rgba(255, 255, 255, 0.70);
-  --text-faint:   rgba(255, 255, 255, 0.42);
-  --accent:       #ffd580;
-  --badge-bg:     #d95c5c;
-  --nav-bg:       rgba(255, 255, 255, 0.20);
+  --glass:        rgba(255,255,255,0.5);
+  --glass-hover:  rgba(255,255,255,0.68);
+  --glass-border: rgba(0,0,0,0.1);
+  --glass-panel:  rgba(245,246,250,0.88);
+  --text:         #1a1c22;
+  --text-dim:     rgba(26, 28, 34, 0.655);
+  --text-faint:   rgba(26,28,34,0.28);
+  --accent:       #b5651d;
+  --nav-bg:       rgba(255,255,255,0.6);
 }
 
 html, body {
@@ -1109,4 +1108,93 @@ nav {
 
   .planner-row { flex-wrap: wrap; }
   .planner-row input[type="time"] { width: 88px; }
+}
+
+/* NAME MODAL */
+
+#name-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 6, 11, 0.80);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#name-modal.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.name-modal-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 36px 32px;
+  background: rgba(12, 14, 22, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  width: 90%;
+  max-width: 360px;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: riseIn 0.5s ease forwards;
+}
+
+.name-modal-label {
+  font-size: 12px;
+  color: rgba(240, 241, 243, 0.55);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+#nameInput {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 11px 16px;
+  color: #f0f1f3;
+  font-family: 'Libertinus Mono', 'Share Tech Mono', monospace;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  outline: none;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+#nameInput:focus {
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+#nameInput::placeholder {
+  color: rgba(240, 241, 243, 0.22);
+}
+
+#nameSubmit {
+  width: 100%;
+  padding: 11px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  color: #f0f1f3;
+  font-family: 'Libertinus Mono', 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#nameSubmit:hover {
+  background: rgba(255, 255, 255, 0.20);
 }
