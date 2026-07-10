@@ -739,7 +739,13 @@ function showWidgetQuote(quote) {
   }, 460);
 }
 
-function fetchQuote() {
+const QUOTE_MAX_LENGTH = 100;
+
+function fetchQuote(attemptsLeft) {
+  if (attemptsLeft === undefined) {
+    attemptsLeft = 5;
+  }
+
   fetch("https://dummyjson.com/quotes/random")
     .then(function (response) {
       if (!response.ok) {
@@ -748,6 +754,18 @@ function fetchQuote() {
       return response.json();
     })
     .then(function (data) {
+      if (data.quote.length > QUOTE_MAX_LENGTH) {
+        if (attemptsLeft > 0) {
+          fetchQuote(attemptsLeft - 1);
+        } else {
+          const randomIndex = Math.floor(
+            Math.random() * FALLBACK_QUOTES.length
+          );
+          currentQuote = FALLBACK_QUOTES[randomIndex];
+          showWidgetQuote(currentQuote);
+        }
+        return;
+      }
       const quote = { text: data.quote, author: data.author };
       currentQuote = quote;
       showWidgetQuote(quote);
