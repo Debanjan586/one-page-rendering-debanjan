@@ -31,13 +31,13 @@ textarea,
 }
 
 .light-theme {
-  --glass: rgba(255, 255, 255, 0.5);
+  --glass: rgba(245, 245, 245, 0.7);
   --glass-hover: rgba(255, 255, 255, 0.68);
   --glass-border: rgba(0, 0, 0, 0.1);
   --glass-panel: rgba(245, 246, 250, 0.95);
   --text: #000000;
   --text-dim: rgba(26, 28, 34, 0.655);
-  --text-faint: rgba(26, 28, 34, 0.28);
+  --text-faint:grey;
   --accent: #b5651d;
   --nav-bg: rgba(255, 255, 255, 0.6);
   --main-overlay: transparent;
@@ -54,6 +54,7 @@ body {
   font-family: "Libertinus Mono", "Share Tech Mono", monospace;
   color: var(--text);
   overflow: hidden;
+    background-color:black;
 }
 
 #loader {
@@ -150,6 +151,7 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   opacity: 0;
+  background-color:black;
   animation: mainReveal 1.2s ease 3s forwards;
 }
 
@@ -330,6 +332,14 @@ nav {
   text-align: center;
   opacity: 0;
   animation: riseIn 0.9s ease 3.4s forwards;
+  background:var(--glass);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: var(--glass-border) 1px solid;
+  border-radius:12px;
+  padding: clamp(0.8rem,1.4rem,2rem);
 }
 
 #greeting-line {
@@ -351,6 +361,14 @@ nav {
   cursor: pointer;
   opacity: 0;
   animation: riseIn 0.9s ease 3.6s forwards;
+  background:var(--glass);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: var(--glass-border) 1px solid;
+  border-radius:12px;
+    padding: clamp(0.4rem,2rem,3rem);
 }
 
 .clock-readout {
@@ -437,8 +455,35 @@ nav {
 }
 
 .toggle-24 input {
-  accent-color: var(--accent);
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1.5px solid var(--text-dim);
+  border-radius: 3px;
+  background: transparent;
   cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.toggle-24 input:checked {
+  background: #4f8fef;
+  border-color: #4f8fef;
+}
+
+.toggle-24 input:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 #feature-dock {
