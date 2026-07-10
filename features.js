@@ -739,7 +739,7 @@ function showWidgetQuote(quote) {
   }, 460);
 }
 
-const QUOTE_MAX_LENGTH = 90;
+const QUOTE_MAX_LENGTH = 100;
 
 function fetchQuote(attemptsLeft) {
   if (attemptsLeft === undefined) {
